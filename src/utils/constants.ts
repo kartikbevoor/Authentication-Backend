@@ -1,9 +1,7 @@
 
    export const roles = {
         superadmin: "SUPERADMIN",
-        collegeadmin: "COLLEGEADMIN",
-        clubsupervisor : "CLUBSUPERVISOR",
-        clubleader : "CLUBLEADER",
-        members : "CLUBMEMBERS"
+        subscribedUser: "SUBSCRIBED_USER",
+        users : "USERS"
     }
 

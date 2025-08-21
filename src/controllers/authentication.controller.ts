@@ -4,7 +4,6 @@ import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import cookieParser from 'cookie-parser';
 import nodemailer from "nodemailer";
-import { config } from "dotenv";
 const app = express()
 
 
@@ -26,7 +25,7 @@ export const usersignup = async (req: Request, res: Response) => {
 
       await user.save();
 
-      const token = jwt.sign({ email, role: user.role }, process.env.JWT_TOKEN_KEY as string, { expiresIn: '1d' });
+      const token = jwt.sign({ email, role: user.role }, process.env.JWT_SECRET as string, { expiresIn: '1d' });
       return res.cookie('jwt', token, {
         httpOnly: true,
         secure: false,// when we will use https we will do it true
@@ -61,7 +60,7 @@ export const userlogin = async (req: Request, res: Response) => {
       if (!match) {
         return res.status(401).json({ message: 'Email or password incorrect!' });
       }
-      const token = jwt.sign({ email, role: user.role }, process.env.JWT_TOKEN_KEY as string, { expiresIn: '24h' });
+      const token = jwt.sign({ email, role: user.role }, process.env.JWT_SECRET as string, { expiresIn: '24h' });
       return res.status(200).cookie('jwt', token, {
         httpOnly: true,
         secure: false,// when we will use https we will do it true
@@ -82,7 +81,7 @@ export const forgotPassword = async (req: Request, res: Response) => {
       return res.status(401).json({ message: "Email not found!" });
     }
 
-    const token = jwt.sign({ email }, process.env.JWT_TOKEN_KEY as string, { expiresIn: '10m' });
+    const token = jwt.sign({ email }, process.env.JWT_SECRET as string, { expiresIn: '10m' });
     // console.log(token+'\n'+user._id);
     const transporter = nodemailer.createTransport({
       service: 'gmail',

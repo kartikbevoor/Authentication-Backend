@@ -12,7 +12,7 @@ export const authenticateJwt = async (req: Request, res: Response, next: NextFun
   } else {
     const token = cookies.jwt;
     if (token) {
-      jwt.verify(token, process.env.JWT_TOKEN_KEY as string, (err: VerifyErrors | null, user:any) => {
+      jwt.verify(token, process.env.JWT_SECRET as string, (err: VerifyErrors | null, user:any) => {
         if (err) {
           return res.status(403).json({ message: "Token has expired!/not valid token" });
         }
@@ -28,7 +28,7 @@ export const superadminAuth = (req: Request, res: Response, next: NextFunction) 
   if (!token) {
     res.sendStatus(401);
   } else {
-    jwt.verify(token, process.env.JWT_TOKEN_KEY as string, (err: VerifyErrors | null, user:any) => {
+    jwt.verify(token, process.env.JWT_SECRET as string, (err: VerifyErrors | null, user:any) => {
       if (err) {
         return res.sendStatus(403);
       }
@@ -44,26 +44,4 @@ export const superadminAuth = (req: Request, res: Response, next: NextFunction) 
     });
   }
   return false;
-}
-
-
-export const collegeadminAuth = (req: Request, res: Response, next: NextFunction) => {
-  const cookies = req.cookies;
-  console.log(cookies);
-  if (!cookies?.jwt) {
-    res.sendStatus(401);
-  } else {
-    const token = cookies.jwt;
-    jwt.verify(token, process.env.JWT_TOKEN_KEY as string, (err: VerifyErrors | null, user:any) => {
-      if (err) {
-        return res.sendStatus(403);
-      }
-      if (user.role == roles.collegeadmin) {
-        next();
-      }
-      else {
-        return res.status(401).json({ message: "Unauthorised" });
-      }
-    });
-  }
 }
